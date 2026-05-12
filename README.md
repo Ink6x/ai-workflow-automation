@@ -1,78 +1,30 @@
-# Coaching AI Platform Case Study
+# AI Workflow Automation Case Study
 
-**コーチング事業向けAI実行基盤と管理ダッシュボード** — 要件定義から実装・運用保守までを単独で担当した受託案件です(本開発期間 約1.5ヶ月、現在も継続運用中)。
+採用オペレーション向けに、AI 実行基盤と運用ダッシュボードを設計・実装したケーススタディです。
 
-対象は、日々の振り返り対話、週次・月次レポート生成、承認付き配信、生徒情報の一元管理、過去事例の比較検索。
+対象業務では、採用プラットフォームごとに CLI コマンドを更新・実行し、送信状況やヒアリング内容を Slack、CLI、Notion に分散して管理していました。この構造を、Slack から自然言語で確認・更新・承認・実行できる業務導線へ再設計しました。
 
----
+AI は実行主体ではなく、計画生成と要約に使っています。実行可否は Control Plane、Policy Gate、Command Registry、Job Queue、State Store、Audit / Observability で制御し、外部候補者への送信のような副作用を持つ処理は承認、冪等性、監査証跡、サンドボックス実行を通して扱いました。
 
-## 主な成果
+## Results
 
-- 面談後の週次レポート作成時間: **週約150分 → 実質0分**
-- 保護者向け月次レポート作成・送信時間: **1人あたり約5分 → 約30秒**
-- 月次レポート生成の入力 token: **約89.8%削減**(システム全体では約28.2%削減)
-- 解約率: 導入前後の月次比較で **30%低下**
-- 新たに **4名のコーチを採用可能** な体制へ移行
-- 1か月で **生徒数30名増加**
+- 最大で社員 1 人あたり月 20 時間の工数削減
+- チーム全体で約 60 時間 / 月を削減
+- コマンド更新時間を約 4 分の 1 に圧縮
+- 送信数確認を 10 分から 1 分へ短縮
 
----
+## Documents
 
-## 取り組んだ内容
+1. [Case Study](case-study.md)
+2. [Architecture](docs/architecture.md)
+3. [Security Design](docs/security.md)
+4. [Reliability Design](docs/reliability.md)
+5. [Operations Workflow](docs/operations-workflow.md)
+6. [Dashboard Design](docs/dashboard-design.md)
+7. [Results](docs/results.md)
 
-- 日々の対話ログを起点に、レポート生成・承認・配信までを一つの運用フローとして接続
-- 分散していた生徒情報、提出状況、履歴、送信状況を一元的に参照できる管理基盤を構築
-- 過去記録を再利用できる検索・分析基盤(比較型ハイブリッドRAG + 構造化抽出)を導入
-- 対外送信を含む運用フローに対して、承認・再送・監査を含む制御を実装
-- 継続利用される前提で、運用コスト・保守性・セキュリティを考慮した構成を設計
+## Public Data Policy
 
----
+この repository には、実コード、実クライアント名、候補者情報、認証情報、実コマンド、内部トークン、詳細な運用手順は含めていません。
 
-## 技術スタック
-
-- **AI / LLM**: Anthropic API (Claude Sonnet 等, 公式SDK) / OpenAI API (text-embedding-3) / LangChain (RAG retriever, tool calling) / RAG (hybrid search + reranking, 一部自作)
-- **バックエンド**: Python / FastAPI / Supabase
-- **フロントエンド**: TypeScript / React / Next.js
-- **データベース**: PostgreSQL / pgvector
-- **インフラ**: Render / Docker / AWS (EC2 / RDS / Route 53)
-- **連携**: Discord API / LINE API
-
----
-
-## ドキュメント構成
-
-### [`case-study.md`](./case-study.md)
-案件の背景、課題、制約、比較した案、設計判断、結果、振り返りを整理したケーススタディ。**最初に読むファイル** として想定しています。
-
-### [`architecture.md`](./architecture.md)
-システム構成、責務分割、検索・分析アーキテクチャ、主要ランタイムフロー、データフロー、信頼境界、デプロイ構成を整理した技術文書。
-
-### [`architecture-diagram-guide.md`](./architecture-diagram-guide.md)
-アーキテクチャ図の作成方針、対象図、表現ルールをまとめた指示書。
-
-### [`dashboard.md`](./dashboard.md)
-管理画面の情報設計と画面責務を整理する補助ドキュメント。
-
----
-
-## 読み方
-
-- 背景と結果を知りたい → `case-study.md`
-- 技術構成を知りたい → `architecture.md`
-- 図の作成方針を確認したい → `architecture-diagram-guide.md`
-- UI / 情報設計を見たい → `dashboard.md`
-
----
-
-## このリポジトリで重視している点
-
-- 何を作ったかより、**何をどう判断したか**
-- 自動化と人間確認の境界設計
-- 検索と比較に再利用できるデータ構造
-- 状態遷移、送信制御、監査ログの分離
-- 運用可能性を前提にしたアーキテクチャ
-
----
-
-## 注意
-
-本案件は受託案件のため、ソースコード本体は公開していません。NDA配慮の上で、構成・判断・データフロー・運用フローを再現可能な粒度で公開しています。
+公開対象は、機密情報ではなく設計判断です。Control Plane、Policy Gate、Command Registry、Job Queue、State Store、Audit / Observability の責務分離、承認フロー、冪等性、監査、サンドボックス、レート制御、reconciliation の設計を中心にまとめています。
