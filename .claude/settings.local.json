@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v \"^$\")",
+      "Bash(awk '{$1=\"\"; print $0}')",
+      "Bash(sed 's/^[: ]*//')",
+      "Bash(awk '{print $2}')"
+    ]
+  }
+}

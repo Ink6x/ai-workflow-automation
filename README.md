@@ -1,30 +1,26 @@
-# AI Workflow Automation Case Study
+# AI Workflow Automation
 
-採用オペレーション向けに、AI 実行基盤と運用ダッシュボードを設計・実装したケーススタディです。
+対外オペレーション業務の運用を、Slack から自然言語で制御できる基盤に再設計したプロジェクトです。
 
-対象業務では、採用プラットフォームごとに CLI コマンドを更新・実行し、送信状況やヒアリング内容を Slack、CLI、Notion に分散して管理していました。この構造を、Slack から自然言語で確認・更新・承認・実行できる業務導線へ再設計しました。
+担当者はプラットフォームごとに CLI を操作し、対応状況を Slack・CLI・Notion に分散して管理していました。条件変更のたびに手作業が発生し、確認コストと抜け漏れリスクが積み上がる構造でした。
 
-AI は実行主体ではなく、計画生成と要約に使っています。実行可否は Control Plane、Policy Gate、Command Registry、Job Queue、State Store、Audit / Observability で制御し、外部候補者への送信のような副作用を持つ処理は承認、冪等性、監査証跡、サンドボックス実行を通して扱いました。
+設計の核心は「AI を実行主体にしない」という判断です。Openclaw が実行計画を生成しますが、Policy Gate が権限・承認・許可操作・件数しきい値を機械的に検証するまで、いかなる外部副作用も発生しません。AI とコマンド実行の間に独立した検証ゲートを置くことで、確認・承認・監査の構造を設計で保証しました。
 
-## Results
+## 削減効果
 
-- 最大で社員 1 人あたり月 20 時間の工数削減
-- チーム全体で約 60 時間 / 月を削減
+- 担当者 1 人あたり月 15〜20 時間の工数削減
 - コマンド更新時間を約 4 分の 1 に圧縮
-- 送信数確認を 10 分から 1 分へ短縮
+- 状況確認を 10 分 → 1 分台に短縮
 
-## Documents
+数値は実運用での計測値をもとにしたレンジ推定です。
 
-1. [Case Study](case-study.md)
-2. [Architecture](docs/architecture.md)
-3. [Security Design](docs/security.md)
-4. [Reliability Design](docs/reliability.md)
-5. [Operations Workflow](docs/operations-workflow.md)
-6. [Dashboard Design](docs/dashboard-design.md)
-7. [Results](docs/results.md)
+## ドキュメント
 
-## Public Data Policy
+1. [アーキテクチャ](docs/architecture.md) — 設計の全体像と判断の記録
+2. [オペレーション](docs/operations.md) — 操作フローと状態遷移
+3. [セキュリティ設計](docs/security.md) — リスク制御と監査設計
+4. [ダッシュボード設計](docs/dashboard.md) — Notion 運用台帳の構成
 
-この repository には、実コード、実クライアント名、候補者情報、認証情報、実コマンド、内部トークン、詳細な運用手順は含めていません。
+## 公開範囲について
 
-公開対象は、機密情報ではなく設計判断です。Control Plane、Policy Gate、Command Registry、Job Queue、State Store、Audit / Observability の責務分離、承認フロー、冪等性、監査、サンドボックス、レート制御、reconciliation の設計を中心にまとめています。
+このリポジトリは設計判断の公開を目的としています。実クライアント名・個人情報・認証情報・実コマンド・内部トークン・詳細な運用手順は含みません。
